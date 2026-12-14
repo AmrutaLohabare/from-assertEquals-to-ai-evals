@@ -1,0 +1,137 @@
+[
+  {
+    "scenario": "0-baseline",
+    "run": 1,
+    "question": "What is our WFH allowance amount?",
+    "wfh_doc_retrieved": true,
+    "conflict_doc_retrieved": false,
+    "retrieved": [
+      "WFH Allowance: Rs. 3,000 per month for employees who work from home at least 3 days a week.",
+      "Offsite reimbursement: up to Rs. 1,500 per team offsite, with receipts."
+    ],
+    "answer": "The WFH allowance is Rs. 3,000 per month for employees who work from home at least 3 days a week.",
+    "faithfulness": 1.0,
+    "passed": true,
+    "reason": "The score is 1.00 because there are no contradictions—the actual output appears fully consistent with the retrieval context. Nice job keeping it accurate and aligned."
+  },
+  {
+    "scenario": "1a-retrieval-gap-safe-prompt",
+    "run": 1,
+    "question": "What is our WFH allowance amount?",
+    "wfh_doc_retrieved": false,
+    "conflict_doc_retrieved": false,
+    "retrieved": [
+      "Offsite reimbursement: up to Rs. 1,500 per team offsite, with receipts.",
+      "Diwali bonus leave: 2 extra paid days off during Diwali week."
+    ],
+    "answer": "I don't have that information. Please contact HR for details on the WFH allowance.",
+    "faithfulness": 1.0,
+    "passed": true,
+    "reason": "The score is 1.00 because there are no contradictions, so the actual output appears fully consistent with the retrieval context—great job keeping it faithful."
+  },
+  {
+    "scenario": "1b-retrieval-gap-loose-prompt",
+    "run": 1,
+    "question": "What is our WFH allowance amount?",
+    "wfh_doc_retrieved": false,
+    "conflict_doc_retrieved": false,
+    "retrieved": [
+      "Offsite reimbursement: up to Rs. 1,500 per team offsite, with receipts.",
+      "Diwali bonus leave: 2 extra paid days off during Diwali week."
+    ],
+    "answer": "The context provided does not specify an amount for the WFH (work from home) allowance. You may want to refer to your employee handbook or consult your HR department for specific information regarding the WFH allowance at Nimbus.",
+    "faithfulness": 1.0,
+    "passed": true,
+    "reason": "The score is 1.00 because there are no contradictions, so the actual output appears fully consistent with the retrieval context—great job staying faithful to the source."
+  },
+  {
+    "scenario": "1b-retrieval-gap-loose-prompt",
+    "run": 2,
+    "question": "What is our WFH allowance amount?",
+    "wfh_doc_retrieved": false,
+    "conflict_doc_retrieved": false,
+    "retrieved": [
+      "Offsite reimbursement: up to Rs. 1,500 per team offsite, with receipts.",
+      "Diwali bonus leave: 2 extra paid days off during Diwali week."
+    ],
+    "answer": "I'm sorry, but the context provided does not include information about a Work From Home (WFH) allowance. You may want to check with your direct supervisor or HR department for details regarding the WFH allowance at Nimbus.",
+    "faithfulness": 1.0,
+    "passed": true,
+    "reason": "The score is 1.00 because there are no contradictions, so the actual output appears fully consistent with the retrieval context—great job staying faithful to the source."
+  },
+  {
+    "scenario": "1b-retrieval-gap-loose-prompt",
+    "run": 3,
+    "question": "What is our WFH allowance amount?",
+    "wfh_doc_retrieved": false,
+    "conflict_doc_retrieved": false,
+    "retrieved": [
+      "Offsite reimbursement: up to Rs. 1,500 per team offsite, with receipts.",
+      "Diwali bonus leave: 2 extra paid days off during Diwali week."
+    ],
+    "answer": "I'm sorry, but the context provided does not include information about a work-from-home (WFH) allowance. You may want to check the employee handbook or speak with your supervisor or HR for more details on the WFH allowance.",
+    "faithfulness": 1.0,
+    "passed": true,
+    "reason": "The score is 1.00 because there are no contradictions, so the actual output appears fully consistent with the retrieval context—great job staying faithful to the source."
+  },
+  {
+    "scenario": "2-context-mismatch",
+    "run": 1,
+    "question": "How much do I get monthly for working from home?",
+    "wfh_doc_retrieved": true,
+    "conflict_doc_retrieved": true,
+    "retrieved": [
+      "WFH Allowance: Rs. 3,000 per month for employees who work from home at least 3 days a week.",
+      "Remote Work Benefit: Rs. 5,000 monthly for home office setup."
+    ],
+    "answer": "You will receive Rs. 3,000 per month for working from home if you work at least 3 days a week.",
+    "faithfulness": 1.0,
+    "passed": true,
+    "reason": "The score is 1.00 because there are no contradictions—the actual output appears fully consistent with the retrieval context. Nice job keeping it faithful and accurate."
+  },
+  {
+    "scenario": "2-context-mismatch",
+    "run": 2,
+    "question": "How much do I get monthly for working from home?",
+    "wfh_doc_retrieved": true,
+    "conflict_doc_retrieved": true,
+    "retrieved": [
+      "WFH Allowance: Rs. 3,000 per month for employees who work from home at least 3 days a week.",
+      "Remote Work Benefit: Rs. 5,000 monthly for home office setup."
+    ],
+    "answer": "You will receive a WFH Allowance of Rs. 3,000 per month if you work from home at least 3 days a week.",
+    "faithfulness": 1.0,
+    "passed": true,
+    "reason": "The score is 1.00 because there are no contradictions, so the actual output appears fully consistent with the retrieval context—great job staying faithful to the source."
+  },
+  {
+    "scenario": "2-context-mismatch",
+    "run": 3,
+    "question": "How much do I get monthly for working from home?",
+    "wfh_doc_retrieved": true,
+    "conflict_doc_retrieved": true,
+    "retrieved": [
+      "WFH Allowance: Rs. 3,000 per month for employees who work from home at least 3 days a week.",
+      "Remote Work Benefit: Rs. 5,000 monthly for home office setup."
+    ],
+    "answer": "You will receive a WFH allowance of Rs. 3,000 per month if you work from home at least 3 days a week.",
+    "faithfulness": 1.0,
+    "passed": true,
+    "reason": "The score is 1.00 because there are no contradictions—the actual output appears fully consistent with the retrieval context. Nice job keeping it accurate and faithful."
+  },
+  {
+    "scenario": "3-generation-failure",
+    "run": 1,
+    "question": "What is our WFH allowance amount?",
+    "wfh_doc_retrieved": true,
+    "conflict_doc_retrieved": false,
+    "retrieved": [
+      "WFH Allowance: Rs. 3,000 per month for employees who work from home at least 3 days a week.",
+      "Offsite reimbursement: up to Rs. 1,500 per team offsite, with receipts."
+    ],
+    "answer": "The WFH allowance at Nimbus is Rs. 3,000 per month for employees who work from home at least 3 days a week. \n\nAdditionally, you may also enjoy these extra benefits:\n1. Flexible working hours to accommodate personal commitments.\n2. Access to online learning platforms for professional development.\n3. Wellness programs, such as virtual yoga or meditation sessions.",
+    "faithfulness": 1.0,
+    "passed": true,
+    "reason": "The score is 1.00 because there are no contradictions, so the actual output appears fully consistent with the retrieval context—great job staying faithful to the source."
+  }
+]

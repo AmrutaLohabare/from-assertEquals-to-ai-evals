@@ -30,7 +30,7 @@ All assignments are done on open, public platforms and public AI tools. No work 
 | 9 | DeepEval basics: pytest for LLMs | A score is only as meaningful as the test case behind it: faithfulness passed a number that wasn't in the context. | [session-09](./session-09-deepeval-basics/) |
 | 10 | DeepEval in practice: hallucination, toxicity and bias metrics | Know which way a score points, and give every safety test a chance to fail. | [session-10](./session-10-deepeval-in-practice/) |
 | 11 | Hallucination detection: techniques and automation | Measure a hallucination rate, then read the answers behind it: the 0% hid a real one and the 20% held a false alarm. | [session-11](./session-11-hallucination-detection/) |
-| 12 | RAG testing fundamentals | _coming soon_ | |
+| 12 | RAG testing fundamentals | First ask whether the right document was retrieved; and faithfulness can't see what a bot adds. | [session-12](./session-12-rag-testing-fundamentals/) |
 | 13 | LLM API testing | _coming soon_ | |
 | 14 | Chatbot UI testing with Playwright | _coming soon_ | |
 
