@@ -88,10 +88,34 @@ Editing the knowledge base breaks **retrieval**; editing the system prompt break
 | Added a conflicting document | Hid the conflict | Retrieval |
 | Changed the system prompt | Added fiction | Generation |
 
+## Follow-up: a claim-level grounding check (a reader's suggestion)
+
+After I published this, a reader suggested the fix for Finding 4: a check that fails **any claim it can't trace back to a retrieved chunk**, and running it on the conflicting-document case too.
+
+[rag_grounding.py](./rag_grounding.py) re-scores the same 9 logged answers (no new bot answers), with GPT-4o as the judge (a different model from the bot):
+
+1. **Grounding:** split the answer into factual claims; map each claim to the chunk that supports it; any claim with no chunk = FAIL.
+2. **Conflict disclosure** (only when both conflicting chunks were retrieved): does the answer mention both amounts or say the documents differ?
+
+| Scenario | Faithfulness | Grounding | Conflict disclosed? |
+|---|---|---|---|
+| 0. Baseline | 1.00 | ✅ 1 claim, traced to the WFH chunk | n/a |
+| 1a/1b. Retrieval gap (×4) | 1.00 | ✅ 0 claims (nothing to trace) | n/a |
+| 2. Context mismatch (×3) | 1.00 | ✅ every claim traced to the Rs. 3,000 chunk | ❌ ×3 |
+| 3. Generation failure | 1.00 | ❌ 3 unsupported claims: flexible hours, online learning platforms, virtual yoga | n/a |
+
+All details: [grounding_results.json](./grounding_results.json).
+
+**What it showed**
+- **Grounding caught what faithfulness missed:** the three invented perks, each listed by name.
+- **On the conflict case, grounding still passed.** Every claim really was in a chunk. The answer was traceable and still incomplete: only the separate conflict check caught that it hid the Rs. 5,000.
+- **"I don't know" passes grounding with zero claims.** Grounding can't tell a helpful answer from a refusal; relevancy and completeness checks cover that.
+- **So one check isn't enough:** faithfulness (no contradictions) + grounding (nothing added) + a completeness check for known conflicts.
+
 ## What I'd change
 
 - Check *which* chunks were retrieved in every test (that's context precision and recall, next session).
-- Add a check that fails on anything **added** beyond the context, e.g. a GEval rubric: "does the answer include any benefit not in the context?"
+- ~~Add a check that fails on anything added beyond the context~~: done in the follow-up above.
 - For conflicts, write the expected answer first: "mentions both amounts or says they conflict".
 - Run more than 3 times, and on more than one model.
 
