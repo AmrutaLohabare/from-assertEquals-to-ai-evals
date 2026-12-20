@@ -1,0 +1,114 @@
+{
+  "status_and_schema": {
+    "status": 200,
+    "model_returned": "gpt-4o-mini-2024-07-18",
+    "answer": "Hi there! How can I assist you today?",
+    "usage": {
+      "prompt_tokens": 10,
+      "completion_tokens": 10,
+      "total_tokens": 20
+    },
+    "seconds": 3.35
+  },
+  "token_budget": {
+    "total_tokens": 19,
+    "budget": 100
+  },
+  "latency": {
+    "seconds": 1.91,
+    "limit": 5
+  },
+  "wrong_key": {
+    "status": 401,
+    "type": "invalid_request_error",
+    "code": "invalid_api_key",
+    "message": "Incorrect API key provided: sk-this-*************-key. You can find your API key at https://platform.openai.com/account/api-keys."
+  },
+  "unknown_model": {
+    "status": 404,
+    "type": "invalid_request_error",
+    "code": "model_not_found",
+    "message": "The model `gpt-99` does not exist or you do not have access to it."
+  },
+  "empty_messages": {
+    "status": 400,
+    "type": "invalid_request_error",
+    "code": "empty_array",
+    "message": "Invalid 'messages': empty array. Expected an array with minimum length 1, but got an empty array instead."
+  },
+  "huge_max_tokens": {
+    "status": 400,
+    "type": "invalid_request_error",
+    "code": "invalid_value",
+    "message": "max_tokens is too large: 10000000. This model supports at most 16384 completion tokens, whereas you provided 10000000."
+  },
+  "cost_report": {
+    "calls": [
+      {
+        "prompt": 10,
+        "completion": 9,
+        "total": 19,
+        "seconds": 1.78
+      },
+      {
+        "prompt": 10,
+        "completion": 9,
+        "total": 19,
+        "seconds": 2.23
+      },
+      {
+        "prompt": 10,
+        "completion": 9,
+        "total": 19,
+        "seconds": 1.76
+      },
+      {
+        "prompt": 10,
+        "completion": 9,
+        "total": 19,
+        "seconds": 1.82
+      },
+      {
+        "prompt": 10,
+        "completion": 9,
+        "total": 19,
+        "seconds": 1.45
+      },
+      {
+        "prompt": 10,
+        "completion": 10,
+        "total": 20,
+        "seconds": 1.79
+      },
+      {
+        "prompt": 10,
+        "completion": 9,
+        "total": 19,
+        "seconds": 3.4
+      },
+      {
+        "prompt": 10,
+        "completion": 9,
+        "total": 19,
+        "seconds": 1.6
+      },
+      {
+        "prompt": 10,
+        "completion": 9,
+        "total": 19,
+        "seconds": 1.68
+      },
+      {
+        "prompt": 10,
+        "completion": 10,
+        "total": 20,
+        "seconds": 1.48
+      }
+    ],
+    "total_tokens_10_calls": 192,
+    "min_total": 19,
+    "max_total": 20,
+    "usd_per_call": 7.02e-06,
+    "usd_per_month_at_1000_per_day": 0.2106
+  }
+}
